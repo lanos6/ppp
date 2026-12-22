@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang=«uk»>
+<head>
+  <meta charset=«UTF-8»>
+  <meta name=«viewport» content=«width=device-width, initial-scale=1.0»>
+  <title>Ярмарок — інтернет-магазин</title>
+  <link rel=«stylesheet» href=«style.css»>
+</head>
+<body>
+  <header class=«header»>
+    <a href=«#home» class=«logo»>🌻 Ярмарок</a>
+    <button class=«burger» id=«burger» aria-label=«Меню»>☰</button>
+    <nav class=«nav» id=«nav»>
+      <a href=«#catalog»>Каталог</a>
+      <a href=«#basket»>Кошик</a>
+      <a href=«#checkout»>Оформлення</a>
+      <a href=«#history»>Замовлення</a>
+      <a href=«#delivery»>Доставка</a>
+    </nav>
+    <a href=«#basket» class=«cart-link»>🛒 <span class=«badge» id=«cartCount»>0</span></a>
+    <button class=«theme-btn» id=«themeBtn» aria-label=«Змінити тему»>🌙</button>
+  </header>
+
+  <main>
+    <section class=«hero small» id=«home»>
+      <div class=«hero-content»>
+        <h1>Інтернет-магазин «Ярмарок»</h1>
+        <p>Українські товари для дому, смаколики та подарунки.</p>
+        <div class=«hero-actions»>
+          <a href=«#catalog» class=«btn btn-outline»>Перейти до каталогу</a>
+        </div>
+      </div>
+    </section>
+
+    <section class=«section» id=«catalog»>
+      <h2 class=«section-title»>Каталог</h2>
+      <p class=«section-text»>Навчальний магазин: товари й ціни вигадані.</p>
+      <div class=«shop-tools»>
+        <input type=«search» id=«search» placeholder=«Пошук товару...»>
+        <select id=«sort»>
+          <option value=«default»>Без сортування</option>
+          <option value=«cheap»>Спочатку дешеві</option>
+          <option value=«expensive»>Спочатку дорогі</option>
+          <option value=«name»>За назвою</option>
+        </select>
+      </div>
+      <div class=«filters» id=«categories»>
+        <button class=«filter active» data-category=«all»>Усі</button>
+        <button class=«filter» data-category=«food»>Смаколики</button>
+        <button class=«filter» data-category=«home»>Для дому</button>
+        <button class=«filter» data-category=«clothes»>Одяг</button>
+        <button class=«filter» data-category=«fav»>♥ Обране</button>
+      </div>
+      <div class=«price-filter»>
+        <label for=«maxPrice»>Ціна до <strong id=«maxPriceValue»>1500</strong> грн</label>
+        <input type=«range» id=«maxPrice» min=«25» max=«1500» step=«25» value=«1500»>
+      </div>
+      <div class=«grid» id=«productGrid»></div>
+    </section>
+
+    <section class=«section section-alt» id=«basket»>
+      <h2 class=«section-title»>Кошик</h2>
+      <div class=«cart»>
+        <ul class=«cart-list» id=«cartList»></ul>
+        <label for=«promo»>Промокод (спробуйте ЯРМАРОК10)</label>
+        <input type=«text» id=«promo» maxlength=«20»>
+        <button class=«btn btn-danger» id=«promoBtn»>Застосувати</button>
+        <p class=«cart-message» id=«promoMessage»></p>
+        <p>Товари: <span id=«subtotal»>0</span> грн</p>
+        <p>Знижка: <span id=«discount»>0</span> грн</p>
+        <p>Доставка: <span id=«shipping»>0</span> грн</p>
+        <p class=«cart-total»>До сплати: <strong id=«cartTotal»>0</strong> грн</p>
+        <button class=«btn btn-danger» id=«clearBtn»>Очистити кошик</button>
+      </div>
+    </section>
+
+    <section class=«section» id=«checkout»>
+      <h2 class=«section-title»>Оформлення замовлення</h2>
+      <p class=«section-text»>Дані нікуди не надсилаються. Введіть вигадані.</p>
+      <form class=«form» id=«orderForm» novalidate>
+        <label for=«userName»>Ім’я</label>
+        <input type=«text» id=«userName» maxlength=«40»>
+        <small class=«error» id=«nameError»></small>
+
+        <label for=«phone»>Телефон (10 цифр)</label>
+        <input type=«tel» id=«phone» maxlength=«10»>
+        <small class=«error» id=«phoneError»></small>
+
+        <label for=«city»>Місто</label>
+        <input type=«text» id=«city» maxlength=«40»>
+        <small class=«error» id=«cityError»></small>
+
+        <label for=«deliveryType»>Спосіб отримання</label>
+        <select id=«deliveryType»>
+          <option value=«post»>Пошта (80 грн)</option>
+          <option value=«courier»>Кур’єр (150 грн)</option>
+          <option value=«pickup»>Самовивіз (безкоштовно)</option>
+        </select>
+
+        <label for=«payment»>Оплата</label>
+        <select id=«payment»>
+          <option>Готівкою при отриманні</option>
+          <option>Карткою при отриманні</option>
+        </select>
+
+        <button type=«submit» class=«btn btn-primary»>Замовити</button>
+        <small class=«error» id=«formError»></small>
+      </form>
+    </section>
+
+    <section class=«section section-alt» id=«history»>
+      <h2 class=«section-title»>Мої замовлення</h2>
+      <div class=«orders» id=«orders»></div>
+    </section>
+
+    <section class=«section» id=«delivery»>
+      <h2 class=«section-title»>Доставка та умови</h2>
+      <div class=«features»>
+        <article class=«card»>
+          <div class=«card-icon»>📦</div>
+          <h3>Пошта</h3>
+          <p>80 грн. Від 1000 грн доставка безкоштовна.</p>
+        </article>
+        <article class=«card»>
+          <div class=«card-icon»>🚴</div>
+          <h3>Кур’єр</h3>
+          <p>150 грн. Від 1000 грн доставка безкоштовна.</p>
+        </article>
+        <article class=«card»>
+          <div class=«card-icon»>🏪</div>
+          <h3>Самовивіз</h3>
+          <p>Безкоштовно з нашої крамниці.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class=«footer»>
+    <p>Навчальний проєкт інтернет-магазину</p>
+    <p>© <span id=«year»></span></p>
+  </footer>
+
+  <dialog id=«productDialog»>
+    <div class=«card-icon» id=«dialogIcon»></div>
+    <h3 id=«dialogName»></h3>
+    <p id=«dialogText»></p>
+    <p class=«price» id=«dialogPrice»></p>
+    <button class=«btn btn-primary» id=«dialogAdd»>У кошик</button>
+    <button class=«btn btn-danger» id=«dialogClose»>Закрити</button>
+  </dialog>
+
+  <button class=«to-top» id=«toTop» aria-label=«Нагору»>↑</button>
+  <div class=«toast» id=«toast»></div>
+  <script src=«script.js»></script>
+</body>
+</html>
